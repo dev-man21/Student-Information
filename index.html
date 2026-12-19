@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Enter three subject grades to calculate your average and see your course result."
+    />
+    <title>Grade Report | Student Results</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="grade-card" aria-labelledby="page-title">
+        <header class="card-header">
+          <div class="brand-mark" aria-hidden="true">GR</div>
+          <p class="eyebrow">Student results</p>
+          <h1 id="page-title">Grade report</h1>
+          <p class="intro">
+            Enter your name and grades to see your average and course result.
+          </p>
+        </header>
+
+        <form id="grade-form">
+          <div class="field-group">
+            <label for="student-name">Student name</label>
+            <input
+              id="student-name"
+              name="studentName"
+              type="text"
+              placeholder="e.g. Alex Morgan"
+              autocomplete="name"
+              maxlength="60"
+              required
+            />
+          </div>
+
+          <fieldset class="subjects">
+            <legend>Your subjects <span>Grades from 0 to 100</span></legend>
+
+            <div class="field-group">
+              <label for="subject-one">English</label>
+              <div class="grade-input">
+                <input
+                  id="subject-one"
+                  name="english"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="any"
+                  placeholder="0"
+                  inputmode="decimal"
+                  required
+                />
+                <span aria-hidden="true">%</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="subject-two">Mathematics</label>
+              <div class="grade-input">
+                <input
+                  id="subject-two"
+                  name="mathematics"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="any"
+                  placeholder="0"
+                  inputmode="decimal"
+                  required
+                />
+                <span aria-hidden="true">%</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="subject-three">Science</label>
+              <div class="grade-input">
+                <input
+                  id="subject-three"
+                  name="science"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="any"
+                  placeholder="0"
+                  inputmode="decimal"
+                  required
+                />
+                <span aria-hidden="true">%</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="pass-note">A course average of 50% or higher is a pass.</p>
+          <button type="submit">Calculate my result <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section
+          id="report"
+          class="report"
+          aria-live="polite"
+          aria-atomic="true"
+          hidden
+        >
+          <div class="report-heading">
+            <div>
+              <p class="eyebrow">Your results</p>
+              <h2 id="report-title">Grade summary</h2>
+            </div>
+            <span id="result-badge" class="result-badge"></span>
+          </div>
+          <dl class="score-list">
+            <div><dt>English</dt><dd id="english-result"></dd></div>
+            <div><dt>Mathematics</dt><dd id="mathematics-result"></dd></div>
+            <div><dt>Science</dt><dd id="science-result"></dd></div>
+          </dl>
+          <div class="average-row">
+            <span>Overall average</span>
+            <strong id="average-result"></strong>
+          </div>
+          <p id="result-message" class="result-message"></p>
+        </section>
+
+        <footer>All the best with your studies.</footer>
+      </section>
+    </main>
+  </body>
+</html>
